@@ -62,7 +62,7 @@ systemctl daemon-reload && systemctl enable plotbot.service
 Before we can start the service we first have to edit the appsettings.json config file. <br/>
 This file contains some generic settings to change the behaviour of the service and to enable logging.
 
-Open the file in your favorite file editor (Nano, WinScp, ...) and look into the detailed description here (TODO link) so you know what each setting does.
+Open the file in your favorite file editor (Nano, WinScp, ...) and look into the detailed description [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-appsettings.json) so you know what each setting does.
 
 Example for opening the file:
 ```bash
