@@ -19,3 +19,40 @@ tar -vzxf PlotBot_64Bit.tar.gz -C /opt/plot_bot --strip-components=1
 # Change directory and make the file executable
 cd /opt/plot_bot && chmod +x Sels.Crypto.Chia.PlotBot
 ```
+
+## Service
+With the files downloaded we can now create the systemd file so Plot Bot can run as a service.
+
+```shellscript
+# Create the service file with nano 
+nano /etc/systemd/system/plotbot.service
+```
+
+Now copy the content below and save the file:
+```
+[Unit]
+Description=Plot Bot for automating chia plotting
+Wants=network-online.target
+After=network.target network-online.target remote-fs.target
+Conflicts=umount.target
+Before=umount.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+Restart=always
+RestartSec=60
+# This is the path to the executable followed by the directory where the appsettings file is located
+ExecStart=/opt/plot_bot/Sels.Crypto.Chia.PlotBot /opt/plot_bot
+
+# This is needed for .NET to properly run
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/tmp
+
+[Install]
+WantedBy=default.target
+```
+
+```shellscript
+# Enable the new service. DO NOT START IT. We still have to configure it.
+systemctl daemon-reload && systemctl enable plotbot.service
+```
