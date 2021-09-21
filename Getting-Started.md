@@ -76,12 +76,12 @@ Make sure **Service.TestMode** is set to true if this is the first time running 
 systemctl start plotbot.service
 ```
 
-If everything is working fine you should see log files and receive some test mails. <br/>
+If everything is working fine you should see log files created and receive some test mails. <br/>
 It should also have created a template file using **Service.ConfigFile**. <br/>
 This is the file where we can start defining how Plot Bot will be able to create plots and what drives it should fill up. <br/>
 It is normal for the service not to initialize the first time it is started.
 
 ## Plot Bot configuration
-Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back and let Plot Bot handle the dirty work)
+Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back, relax and let Plot Bot handle the dirty work)
 
-Using your favorite file editor you can start editing the file using the detailed description [here](TODO)
+Using your favorite file editor you can start editing the config file using the detailed description [here](TODO)
