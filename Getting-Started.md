@@ -2,9 +2,10 @@ In this page we'll go over how to install, configure and run the application inc
 
 # Plot Bot service
 In this section we'll go over how to install the Plot Bot service for automating the plotting of Chia plots.
+All command in this section are assumed to be executed as root. Otherwise use sudo. 
 
 ## Download
-Start by opening a terminal and execute the following commands to download the executable. 
+Start by opening a terminal and execute the following commands to download the executable. <br/>
 People who know what they are doing can install it to another directory. As a beginner it's best to follow the instructions.
 
 ```bash
