@@ -7,7 +7,7 @@ In this section we'll go over how to install the Plot Bot service for automating
 Start by opening a terminal and execute the following commands to download the executable. 
 People who know what they are doing can install it to another directory. As a beginner it's best to follow the instructions.
 
-```shellscript
+```bash
 # Change current directory to temp folder for downloading the binaries
 cd /tmp
 # Download the archive from the release page. Change the link to download the right release archive.
@@ -23,7 +23,7 @@ cd /opt/plot_bot && chmod +x Sels.Crypto.Chia.PlotBot
 ## Service
 With the files downloaded we can now create the systemd file so Plot Bot can run as a service.
 
-```shellscript
+```bash
 # Create the service file with nano 
 nano /etc/systemd/system/plotbot.service
 ```
@@ -52,7 +52,7 @@ Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/tmp
 WantedBy=default.target
 ```
 
-```shellscript
+```bash
 # Enable the new service. DO NOT START IT. We still have to configure it.
 systemctl daemon-reload && systemctl enable plotbot.service
 ```
