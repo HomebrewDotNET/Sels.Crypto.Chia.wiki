@@ -84,7 +84,7 @@ It is normal for the service not to initialize the first time it is started.
 ## Plot Bot configuration
 Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back, relax and let Plot Bot handle the dirty work)
 
-Using your favorite file editor you can start editing the config file using the detailed description [here](TODO)
+Using your favorite file editor you can start editing the config file using the detailed description [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json)
 
 You can leave the service running as you change the config around. (Preferably in Test mode if it's the first time) <br/>
 Plot bot should reload the config. (Check logs to see if config was valid or not)
@@ -97,3 +97,5 @@ systemctl restart plotbot.service
 Plot Bot should now start plotting. Again check the log files to validate.
 
 Now all that remains is to find something else to do while Plot Bot fills up your drives :P 
+
+If you still need help after going through the guides feel free to join the Discord linked on the github code page. I'll gladly help!
