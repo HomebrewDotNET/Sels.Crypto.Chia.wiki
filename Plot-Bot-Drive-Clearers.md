@@ -1,5 +1,5 @@
-In this page we'll go over all the current drive clearers that can be used with Plot Bot.
-All drive clearers are structured as explained [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#component-configuration)
+In this page we'll go over all the current drive clearers that can be used with Plot Bot. <br />
+All drive clearers are structured as explained [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#component-configuration).
 
 ## Drive Clearers
 ### OgDate
