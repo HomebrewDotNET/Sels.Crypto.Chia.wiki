@@ -81,8 +81,29 @@ It should also have created a template file using **Service.ConfigFile**. <br/>
 This is the file where we can start defining how Plot Bot will be able to create plots and what drives it should fill up. <br/>
 It is normal for the service not to initialize the first time it is started.
 
+## Optional installs
+Here are some examples for installing certain components if you wish to make use of some of the premade components. <br />
+These are optional if you do not wish to use the premade components.
+
+### Chia Plotter
+If you want to make use of the premade Chia plotting command execute the following commands to install the Chia plotter:
+
+```bash
+# Create directory where we will install Chia into
+mkdir -p /opt && cd /opt
+# Clone the git repo
+git clone https://github.com/Chia-Network/chia-blockchain.git -b latest --recurse-submodules && cd chia-blockchain
+# Run the installer
+chmod +x ./install.sh && sh install.sh
+# Active the virtual envirnment and initialze Chia
+. ./activate && chia init
+```
+
+### MadMax Plotter
+If you want to make use of the premade MadMax plotting command execute the following commands to install the MadMax plotter:
+
 ## Plot Bot configuration
-Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back, relax and let Plot Bot handle the dirty work)
+Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back, relax and let Plot Bot handle the dirty work :P)
 
 Using your favorite file editor you can start editing the config file using the detailed description [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json)
 
