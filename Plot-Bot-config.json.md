@@ -164,7 +164,7 @@ This is how large the plot will be once fully plotted. Plot Bot will use this to
 ### DriveClearers
 In this array we can define drive clearers which will attempt to clear disk space when a drive doesn't have enough disk space for a plot. For example Plot Bot can delete Og plots to make room for Nfs plots.
 
-See a list of all drive clearers [here](TODO) and how to configure them.
+See a list of all drive clearers [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-Drive-Clearers) and how to configure them.
 
 
 
