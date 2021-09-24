@@ -1,4 +1,4 @@
-In this page we'll go over how to install, configure and run the application included in this repository.
+In this page we'll go over how to install, configure and run the applications included in this repository.
 
 # Plot Bot service
 In this section we'll go over how to install the Plot Bot service for automating the plotting of Chia plots.
