@@ -196,7 +196,7 @@ Setting to enable or disable a Plotter. Can be useful if you don't want Plot Bot
 #### Timeout
 After how many hours a plotting instance is considered timed out and will be cancelled. Some Plotters like MadMax will get stuck when it runs out of disk space, ram, ... This assures Plot Bot will raise an error and start new instances.
 
-**This is an optional setting. It can be removed or set to zero. If no timeout is defined Plot Bot will not cancel any instances that get stuck**
+**This is an optional setting. It can be removed or set to null. If no timeout is defined Plot Bot will not cancel any instances that get stuck**
 
 ##### Example
 ```json
@@ -378,3 +378,74 @@ For example you can make it so a new instance will only start when the previous 
 **This section is optional and can be removed from config.**
 
 See a list of all plot delayers [here](TODO) and how to configure them.
+
+
+
+### Drives
+In this array we can define multiple Drives that all enabled Plotters will attempt to fill up with plots.
+
+#### Alias
+This is a unique name for the Drive. Plot Bot will use this to identifiy each Drive.
+
+**Modifiying this while the service is running will cause Plot Bot to not start any new plotting instances and wait for the current ones to finish before reloading the config. It's best to not modify this so pick a good name at the start.**
+
+##### Example
+```json
+"Alias": "ChiaDriveOne"
+```
+
+#### Enabled
+Setting to enable or disable a Drive. Can be useful if you don't want Plot Bot to use this drive but don't want to delete the settings.
+
+##### Example
+```json
+"Enabled": true
+```
+| Value| Description |
+| --- | --- |
+| true | Plot Bot will fill up this drive using any enabled Plotter |
+| false | Plot Bot will ignore this Drive |
+
+#### Timeout
+Can be used to overwrite the [timeout](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#timeout) defined on a Plotter. <br />
+Useful when certain drives are way slower to copy to than others.
+
+**This is an optional setting. It can be removed or set to null. If no timeout is defined Plot Bot will not cancel any instances that get stuck**
+
+##### Example
+```json
+"Timeout": 12
+```
+| Value| Description |
+| --- | --- |
+| 8 | Plot Bot will cancel a plotting instance if it has been plotting longer then 8 hours to this drive |
+| Not defined/ null | Plot Bot will not cancel any instances for this drive |
+
+#### MaxInstances
+How many instances can be started for this drive. <br />
+Can be useful to limit if multiple copies slow down the drive.
+
+**This is an optional setting. It can be removed or set to null.**
+##### Example
+```json
+"MaxInstances": 3
+```
+
+#### Directory
+Directory where plot files will be copied to.
+
+##### Example
+```json
+"Directory": "/share/ChiaOne"
+```
+
+#### Priority
+Can be used to give priority to certain drives. Drives with the lowest value will filled up first.
+
+**This is an optional setting. It can be removed or set to null.**
+##### Examples
+```json
+"Priority": 1
+
+"Priority": 99
+```
