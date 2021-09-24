@@ -216,7 +216,7 @@ How many instances this Plotter can start. Resources will be divided among all i
 ```
 
 ### Command
-This section contains settings for defining the plot command that this plotter will use to plot <br/>
+This section contains settings for defining the plot command that this plotter will use to plot. <br/>
 
 #### PlotSize
 What size of plots to create. This should point to a name of a plot size defined in the [PlotSizes](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#plotsizes) section.
@@ -294,3 +294,57 @@ The command can make use of parameters that Plot Bot will replace with right val
 
 "PlotCommand": "/scripts/MySuperCoolBashScript.sh ${{PlotAmount}} ${{Threads}} ${{Ram}} ${{Buckets}} ${{Cache_1}} ${{Destination}} ${{FarmerKey}} ${{PoolContractAddress}}"
 ```
+
+### Work
+This section contains what directories this Plotter can use to create plots. <br/>
+
+#### WorkingDirectory
+This is the directory where the files containing the plot command output for each instance will be placed. These files are used by the [progress parser](TODO) to gather extra information. <br/>
+Can also be used to debug why an instance isn't creating any plots.
+
+**Could be beneficial to place it on a share on a NAS so you can easily access the files.**
+##### Example
+```json
+"WorkingDirectory": "/share/App/Hive/PlotBot/Plotter"
+```
+
+#### ArchiveProgressFiles
+If Plot Bot should save the plot command files so they can be accessed later
+
+**Plot Bot will create a Archive folder in the directory defined by [WorkingDirectory]()**
+##### Example
+```json
+"WorkingDirectory": "/share/App/Hive/PlotBot/Plotter"
+```
+
+### Caches
+Array containing what caches the Plotter can use to create plots. This should be directories on the ssd's or ram disks. (at least the fastest disk in your system) <br/>
+
+#### Directory
+What directory to use for this cache.
+
+**Can be used a plot command parameter**
+##### Example
+```json
+"Directory": "/mnt/cache/temp"
+
+"Directory": "/mnt/cache"
+```
+
+#### Distribution
+How much of the [creation size](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#creationsize) this cache actually uses.
+Is a value between 0 and 1.
+
+**Plot Bot uses this value to determine if a cache has enough free disk space before starting a new plotting instance.**
+**Can be used a plot command parameter.**
+##### Example
+```json
+"Distribution": 1
+
+"Distribution": 0.2
+```
+| Value| Description |
+| --- | --- |
+| 1 | This cache will use the full creation size to create a plot |
+| 0.5 | This cache will only use 50% of the creation size to create a plot |
+| 0.2 | This cache will only use 20% of the creation size to create a plot |
