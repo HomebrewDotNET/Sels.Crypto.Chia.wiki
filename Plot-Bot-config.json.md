@@ -49,6 +49,9 @@ Here is a template that you can copy into the file to get you started. Plot Bot 
         }
       },
       "Work": {
+        "WorkingDirectory": "/path/to/plotter/working/directory",
+        "ArchiveProgressFiles": true,
+        "ThrowOnMissingCacheSpace": true,
         "Caches": [
           {
             "Directory": "/path/to/cache/",
@@ -58,10 +61,7 @@ Here is a template that you can copy into the file to get you started. Plot Bot 
             "Directory": "/path/to/temp/cache/",
             "Distribution": 1.0
           }
-        ],
-        "WorkingDirectory": "/path/to/plotter/working/directory",
-        "ArchiveProgressFiles": true,
-        "ThrowOnMissingCacheSpace": true
+        ]  
       },
       "Delay": [
         {
