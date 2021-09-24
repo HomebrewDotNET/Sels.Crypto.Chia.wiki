@@ -102,6 +102,17 @@ chmod +x ./install.sh && sh install.sh
 ### MadMax Plotter
 If you want to make use of the premade MadMax plotting command execute the following commands to install the MadMax plotter:
 
+```bash
+# Install prerequisites
+apt install  -y libsodium-dev  libgmp3-dev  cmake g++ git -y
+# Create directory where we will install MadMax into
+mkdir -p /opt && cd /opt
+# Clone repository
+git clone https://github.com/madMAx43v3r/chia-plotter.git && cd chia-plotter && git submodule update --init
+# Run installer
+./make_devel.sh
+```
+
 ## Plot Bot configuration
 Now the final part will be configuring the Plotters and Drives so Plot Bot can start plotting. (And you can sit back, relax and let Plot Bot handle the dirty work :P)
 
