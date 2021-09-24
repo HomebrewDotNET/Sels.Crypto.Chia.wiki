@@ -125,7 +125,7 @@ The farmer key used to create plots. Is used to create both og and nft plots.
 #### DefaultPlotCommand
 The default plot command used by Plotters when they don't have one defined. Can be used to share a plot command between Plotters.
 
-See the PlotCommand section for a Plotter [here](TODO) on how to create the plot command.
+See the PlotCommand setting for a Plotter [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#plotcommand) on how to create the plot command.
 
 ### PlotSizes
 In this array we can define multiple custom plot sizes that can be assigned to a Plotter.
@@ -276,8 +276,8 @@ The command can make use of parameters that Plot Bot will replace with right val
 | ${{PoolContractAddress}} | Pool contract address to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolcontractaddress) |
 | ${{FarmerKey}} | Farmer key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#farmerkey) |
 | ${{Cache_x}} | Cache directory. **Replace the x with the right number to select the right cache**. For example if you want it to point to the first cache in the list for the Plotter, set it to 1. Want to select the second, set it to 2 and so one. [Setting](TODO) |
-| ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [Here](TODO) on how to install Chia, otherwise the premade command won't work. |
-| ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [Here](TODO) on how to install the Madmax plotter, otherwise the premade command won't work. |
+| ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [here](TODO) on how to install Chia, otherwise the premade command won't work. |
+| ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [here](TODO) on how to install the Madmax plotter, otherwise the premade command won't work. |
 
 **Make sure each time the plot command is called it only creates 1 plot. If you don't Plot Bot won't be able to properly determine the final disk space used and you will run into disk space issues**
 **If you run Plot Bot in Test Mode it will log the command that it would have used to create plots. Use this to validate if the above parameters are replaced correctly**
