@@ -377,7 +377,7 @@ For example you can make it so a new instance will only start when the previous 
 
 **This section is optional and can be removed from config.**
 
-See a list of all plot delayers [here](TODO) and how to configure them.
+See a list of all plot delayers [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-Plot-Delayers) and how to configure them.
 
 
 
