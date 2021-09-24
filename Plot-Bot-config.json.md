@@ -368,7 +368,7 @@ Is a value between 0 and 1.
 ### Progress
 In this section we can define a Progress Parser that will try to extract information from the plot command output files. It will for example try and determine what plot is being created. <br/>
 
-See a list of all progress parsers [here](TODO) and how to configure them.
+See a list of all progress parsers [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-Progress-Parsers) and how to configure them.
 
 ### Delay
 In this array we can define plot delayers that tell Plot Bot when it is allowed to start a new instance for a Plotter. <br/>
