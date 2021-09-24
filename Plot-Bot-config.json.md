@@ -85,3 +85,143 @@ Here is a template that you can copy into the file to get you started. Plot Bot 
   ]
 }
 ```
+
+## Configuration
+In this section we'll go over each setting and explain what they do and give some examples.
+
+### Settings
+This section contains some global settings that are used by all Plotters and Drives. <br/>
+
+#### PoolKey
+This is the old PoolKey used to create plots. Shouldn't be used anymore since nft plots don't need it but left in for compatibility.
+
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"PoolKey": "MyPoolKey"
+```
+
+#### PoolContractAddress
+The pool contract address used to create nft plots.
+
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"PoolContractAddress": "MyPoolContractAddress"
+```
+
+#### FarmerKey
+The farmer key used to create plots. Is used to create both og and nft plots.
+
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"FarmerKey": "MyFarmerKey"
+```
+
+#### DefaultPlotCommand
+The default plot command used by Plotters when they don't have one defined. Can be used to share a plot command between Plotters.
+
+See the PlotCommand section for a Plotter [here](TODO) on how to create the plot command.
+
+### PlotSizes
+In this array we can define multiple custom plot sizes that can be assigned to a Plotter.
+
+#### Name
+This is the name for the plot size.
+
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"Name": "32"
+```
+
+#### CreationSize
+This is the total amount of space used to create the plot size. This way Plot Bot knows how much cache space is needed to create one plot of this size.
+
+**Size is in the GiB format**
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"CreationSize": 220.0
+```
+
+#### FinalSize
+This is how large the plot will be once fully plotted. Plot Bot will use this to see if a drive can fit a plot of this size.
+
+**Size is in the GiB format**
+**Can be used a plot command parameter**
+
+##### Example
+```json
+"FinalSize": 101.4
+```
+### DriveClearers
+In this array we can define drive clearers which will attempt to clear disk space when a drive doesn't have enough disk space for a plot. For example Plot Bot can delete Og plots to make room for Nfs plots.
+
+See a list of all drive clearers [here](TODO) and how to configure them.
+
+
+
+### Plotters
+In this array we can define multiple Plotters that each have their own settings on how a plot should be created.
+
+#### Alias
+This is a unique name for the Plotter. Plot Bot will use this to identifiy each plotter.
+
+**Modifiying this while the service is running will cause Plot Bot to not start any new plotting instances and wait for the current ones to finish before reloading the config. It's best to not modify this so pick a good name at the start.**
+
+##### Example
+```json
+"Alias": "MainPlotter"
+```
+
+#### Enabled
+Setting to enable or disable a Plotter. Can be useful if you don't want Plot Bot to use this plotter but don't want to delete the settings.
+
+##### Example
+```json
+"Enabled": true
+```
+| Value| Description |
+| --- | --- |
+| true | Plot Bot will use this Plotter to create plots |
+| false | Plot Bot will ignore this Plotter |
+
+#### Timeout
+After how many hours a plotting instance is considered timed out and will be cancelled. Some Plotters like MadMax will get stuck when it runs out of disk space, ram, ... This assures Plot Bot will raise an error and start new instances.
+
+**This is an optional setting. It can be removed or set to zero. If no timeout is defined Plot Bot will not cancel any instances that get stuck**
+
+##### Example
+```json
+"Timeout": 12
+```
+| Value| Description |
+| --- | --- |
+| 8 | Plot Bot will cancel a plotting instance if it has been plotting longer then 8 hours |
+| Not defined/ null| Plot Bot will not cancel any instances |
+
+#### MaxInstances
+How many instances this Plotter can start. Resources will be divided among all instances.
+
+##### Example
+```json
+"MaxInstances": 3
+```
+
+### Command
+This section contains settings for defining the plot command that this plotter will use to plot <br/>
+
+#### PlotSize
+What size of plots to create. This should point to a name of a plot size defined in the PlotSizes section.
+
+##### Example
+```json
+"MaxInstances": 3
+```
