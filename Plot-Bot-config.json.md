@@ -219,9 +219,58 @@ How many instances this Plotter can start. Resources will be divided among all i
 This section contains settings for defining the plot command that this plotter will use to plot <br/>
 
 #### PlotSize
-What size of plots to create. This should point to a name of a plot size defined in the PlotSizes section.
+What size of plots to create. This should point to a name of a plot size defined in the [PlotSizes](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#plotsizes) section.
+
+**Can be used a plot command parameter**
+##### Example
+```json
+"PlotSize": "32"
+```
+
+#### TotalThreads
+How many threads total this Plotter can utilize to create plots. Threads are divided among all instances for this plotter.
+
+**Can be used a plot command parameter**
+##### Example
+```json
+"TotalThreads": 4
+```
+
+#### TotalRam
+How much ram total this Plotter can utilize to create plots. Ram will divided among all instances for this plotter.
+
+**Can be used a plot command parameter**
+##### Example
+```json
+"TotalRam": 4000
+```
+
+#### Buckets
+How many buckets to use when plotting.
+
+**Can be used a plot command parameter**
+##### Example
+```json
+"Buckets": 128
+```
+
+#### PlotCommand
+This will be the command that a plotting instance will execute to create plots. <br />
+If not defined or set to null the [DefaultPlotCommand](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#defaultplotcommand) will be used. <br/>
+
+In theory you can put down whatever you want here. Most people will put down the chia plot command or the one for the madmax plotter. More advanced users might use custom bash scripts instead. The possiblities are endless :P 
+
+The command can make use of parameters that Plot Bot will replace with right value before starting to plot. Here's a list of all current parameters:
+| Parameter| Description |
+| --- | --- |
+| ${{PlotterAlias}} | Alias of Plotter that started the instance. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#alias) |
+| ${{PlotterInstance}} | Follow number of the current instance. Will increase for each started instance. A third instance will have 3 as follow number and so on |
+| ${{DriveAlias}} | Alias of Drive that the plot will be copied to. [Setting](TODO) |
+| ${{PlotSize}} | Name of plot size that is used for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#name) |
+| ${{PlotAmount}} | How many plots to create. **Will always default to 1 for now. There's no need for an instance to create multiple plots in 1 go.** |
+| ${{Threads}} | How many threads to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#name) |
 
 ##### Example
 ```json
-"MaxInstances": 3
+"Buckets": 128
 ```
