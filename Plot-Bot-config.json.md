@@ -276,8 +276,8 @@ The command can make use of parameters that Plot Bot will replace with right val
 | ${{PoolContractAddress}} | Pool contract address to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolcontractaddress) |
 | ${{FarmerKey}} | Farmer key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#farmerkey) |
 | ${{Cache_x}} | Cache directory. **Replace the x with the right number to select the right cache**. For example if you want it to point to the first cache in the list for the Plotter, set it to 1. Want to select the second, set it to 2 and so one. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#caches) |
-| ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [here](TODO) on how to install Chia, otherwise the premade command won't work. |
-| ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [here](TODO) on how to install the Madmax plotter, otherwise the premade command won't work. |
+| ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Getting-Started#chia-plotter) on how to install Chia, otherwise the premade command won't work. |
+| ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Getting-Started#madmax-plotter) on how to install the Madmax plotter, otherwise the premade command won't work. |
 
 **Make sure each time the plot command is called it only creates 1 plot. If you don't Plot Bot won't be able to properly determine the final disk space used and you will run into disk space issues**
 **If you run Plot Bot in Test Mode it will log the command that it would have used to create plots. Use this to validate if the above parameters are replaced correctly**
