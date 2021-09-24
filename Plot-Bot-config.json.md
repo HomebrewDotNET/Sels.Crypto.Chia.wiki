@@ -265,17 +265,17 @@ The command can make use of parameters that Plot Bot will replace with right val
 | --- | --- |
 | ${{PlotterAlias}} | Alias of Plotter that started the instance. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#alias) |
 | ${{PlotterInstance}} | Follow number of the current instance. Will increase for each started instance. A third instance will have 3 as follow number and so on |
-| ${{DriveAlias}} | Alias of Drive that the plot will be copied to. [Setting](TODO) |
+| ${{DriveAlias}} | Alias of Drive that the plot will be copied to. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#alias-1) |
 | ${{PlotSize}} | Name of plot size that is used for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#name) |
 | ${{PlotAmount}} | How many plots to create. **Will always default to 1 for now. There's no need for an instance to create multiple plots in 1 go.** |
 | ${{Threads}} | How many threads to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#totalthreads) |
 | ${{Buckets}} | How many buckets to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#buckets) |
 | ${{Ram}} | How many ram to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#totalram) |
-| ${{Destination}} | Destination directory. This should be the drive directory where the plot will be copied to. [Setting](TODO) |
+| ${{Destination}} | Destination directory. This should be the drive directory where the plot will be copied to. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#directory-1) |
 | ${{PoolKey}} | Pool key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolkey) |
 | ${{PoolContractAddress}} | Pool contract address to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolcontractaddress) |
 | ${{FarmerKey}} | Farmer key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#farmerkey) |
-| ${{Cache_x}} | Cache directory. **Replace the x with the right number to select the right cache**. For example if you want it to point to the first cache in the list for the Plotter, set it to 1. Want to select the second, set it to 2 and so one. [Setting](TODO) |
+| ${{Cache_x}} | Cache directory. **Replace the x with the right number to select the right cache**. For example if you want it to point to the first cache in the list for the Plotter, set it to 1. Want to select the second, set it to 2 and so one. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#caches) |
 | ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [here](TODO) on how to install Chia, otherwise the premade command won't work. |
 | ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [here](TODO) on how to install the Madmax plotter, otherwise the premade command won't work. |
 
@@ -299,7 +299,7 @@ The command can make use of parameters that Plot Bot will replace with right val
 This section contains what directories this Plotter can use to create plots. <br/>
 
 #### WorkingDirectory
-This is the directory where the files containing the plot command output for each instance will be placed. These files are used by the [progress parser](TODO) to gather extra information. <br/>
+This is the directory where the files containing the plot command output for each instance will be placed. These files are used by the [progress parser](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#progress) to gather extra information. <br/>
 Can also be used to debug why an instance isn't creating any plots.
 
 **Could be beneficial to place it on a share on a NAS so you can easily access the files.**
@@ -449,3 +449,20 @@ Can be used to give priority to certain drives. Drives with the lowest value wil
 
 "Priority": 99
 ```
+
+## Component Configuration
+Many components in the config use the same structure. Settings like drive clearers, progress parsers and plot delayers are all defined like below
+
+### Template
+```json
+"Name": "ComponentName",
+"Arguments": {
+    "Argument1": "SomeValue",
+    "Argument2": true,
+    "Argument3": 13
+}
+```
+
+Name dictates what component will be used and Arguments contains a list of arguments used to configure the components. <br />
+
+For which names to use and which arguments each components uses you'll have to consult the right config pages. (They will be linked when going through this page)
