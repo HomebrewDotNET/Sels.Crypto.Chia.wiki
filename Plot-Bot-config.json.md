@@ -309,13 +309,29 @@ Can also be used to debug why an instance isn't creating any plots.
 ```
 
 #### ArchiveProgressFiles
-If Plot Bot should save the plot command files so they can be accessed later
+If Plot Bot should save the plot command files so they can be accessed later.
 
-**Plot Bot will create a Archive folder in the directory defined by [WorkingDirectory]()**
+**Plot Bot will create a Archive folder in the directory defined by [WorkingDirectory](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#workingdirectory)**
 ##### Example
 ```json
-"WorkingDirectory": "/share/App/Hive/PlotBot/Plotter"
+"ArchiveProgressFiles": true
 ```
+| Value| Description |
+| --- | --- |
+| true | Plot Bot will move the output file to the Archive directory |
+| false | Plot Bot will delete the output file |
+
+#### ThrowOnMissingCacheSpace
+If Plot Bot should throw an error when a cache directory doesn't have enough free disk space left.
+
+##### Example
+```json
+"ThrowOnMissingCacheSpace": true
+```
+| Value| Description |
+| --- | --- |
+| true | Plot Bot will throw an error and not start a new instance when a cache directory doesn't have enough disk space |
+| false | Plot Bot will not start a new plotting instance when a cache directory doesn't have enough disk space and skip the Plotter |
 
 ### Caches
 Array containing what caches the Plotter can use to create plots. This should be directories on the ssd's or ram disks. (at least the fastest disk in your system) <br/>
@@ -348,3 +364,17 @@ Is a value between 0 and 1.
 | 1 | This cache will use the full creation size to create a plot |
 | 0.5 | This cache will only use 50% of the creation size to create a plot |
 | 0.2 | This cache will only use 20% of the creation size to create a plot |
+
+### Progress
+In this section we can define a Progress Parser that will try to extract information from the plot command output files. It will for example try and determine what plot is being created. <br/>
+
+See a list of all progress parsers [here](TODO) and how to configure them.
+
+### Delay
+In this array we can define plot delayers that tell Plot Bot when it is allowed to start a new instance for a Plotter. <br/>
+This can be used to stagger start multiple instances for the optimal plotting speed. <br />
+For example you can make it so a new instance will only start when the previous instance was started x minutes ago, the previous instance reached stage 3, the previous intance started copying the plot, ...
+
+**This section is optional and can be removed from config.**
+
+See a list of all plot delayers [here](TODO) and how to configure them.
