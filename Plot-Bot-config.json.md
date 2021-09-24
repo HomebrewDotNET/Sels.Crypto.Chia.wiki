@@ -268,9 +268,29 @@ The command can make use of parameters that Plot Bot will replace with right val
 | ${{DriveAlias}} | Alias of Drive that the plot will be copied to. [Setting](TODO) |
 | ${{PlotSize}} | Name of plot size that is used for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#name) |
 | ${{PlotAmount}} | How many plots to create. **Will always default to 1 for now. There's no need for an instance to create multiple plots in 1 go.** |
-| ${{Threads}} | How many threads to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#name) |
+| ${{Threads}} | How many threads to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#totalthreads) |
+| ${{Buckets}} | How many buckets to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#buckets) |
+| ${{Ram}} | How many ram to use while plotting. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#totalram) |
+| ${{Destination}} | Destination directory. This should be the drive directory where the plot will be copied to. [Setting](TODO) |
+| ${{PoolKey}} | Pool key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolkey) |
+| ${{PoolContractAddress}} | Pool contract address to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#poolcontractaddress) |
+| ${{FarmerKey}} | Farmer key to use for the plot. [Setting](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#farmerkey) |
+| ${{Cache_x}} | Cache directory. **Replace the x with the right number to select the right cache**. For example if you want it to point to the first cache in the list for the Plotter, set it to 1. Want to select the second, set it to 2 and so one. [Setting](TODO) |
+| ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [Here](TODO) on how to install Chia, otherwise the premade command won't work. |
+| ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [Here](TODO) on how to install the Madmax plotter, otherwise the premade command won't work. |
 
-##### Example
+**Make sure each time the plot command is called it only creates 1 plot. If you don't Plot Bot won't be able to properly determine the final disk space used and you will run into disk space issues**
+**If you run Plot Bot in Test Mode it will log the command that it would have used to create plots. Use this to validate if the above parameters are replaced correctly**
+
+##### Examples
 ```json
-"Buckets": 128
+"PlotCommand": "cd /opt/chia-blockchain && . ./activate && chia plots create --override-k -e -f ${{FarmerKey}} -c ${{PoolContractAddress}} -k ${{PlotSize}} -b ${{Ram}} -r ${{Threads}} -u ${{Buckets}} -n ${{PlotAmount}} -t ${{Cache_1}} -2 ${{Cache_2}} -d ${{Destination}}"
+
+"PlotCommand": "/opt/chia-plotter/build/chia_plot -n ${{PlotAmount}} -r ${{Threads}} -u ${{Buckets}} -t ${{Cache_1}}/ -2 ${{Cache_2}}/ -d ${{Destination}}/ -f ${{FarmerKey}} -c ${{PoolContractAddress}} -w"
+
+"PlotCommand": "${{ChiaCommand}}"
+
+"PlotCommand": "${{MadMaxCommand}}"
+
+"PlotCommand": "/scripts/MySuperCoolBashScript.sh ${{PlotAmount}} ${{Threads}} ${{Ram}} ${{Buckets}} ${{Cache_1}} ${{Destination}} ${{FarmerKey}} ${{PoolContractAddress}}"
 ```
