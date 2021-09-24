@@ -5,6 +5,8 @@ All drive clearers are structured as explained [here](https://github.com/Jenssel
 ### OgDate
 This drive clearer will attempt to free disk space by checking when a plot was created.
 
+**Sub directories will also be searched.** <br />
+**In Test Mode it will log what files it would have deleted instead of deleting them.** <br />
 #### Example
 ```json
 {
@@ -25,7 +27,7 @@ Plots created before this date will be cleared to make space for new plots.
 
 ##### AdditionalDrives
 Directories containing og plots. <br />
-By default this drive clearer will only search the directories defined by [Drives](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#drives) <br />
+By default this drive clearer will only search the directories defined by [Drives](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#drives). <br />
 
 **Plot Bot will check the mount point to see if 2 directories are mounted on the same drive before deleting any of plots** <br />
 **Multiple directories can be defined by splitting them with ;** <br />
