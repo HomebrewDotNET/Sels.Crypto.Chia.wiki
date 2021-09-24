@@ -1,4 +1,4 @@
-In this page we'll go over all the current progress parsers that can be used with Plot Bot.
+In this page we'll go over all the current progress parsers that can be used with Plot Bot. <br />
 All progress parsers are structured as explained [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#component-configuration).
 
 ## Progress Parsers
