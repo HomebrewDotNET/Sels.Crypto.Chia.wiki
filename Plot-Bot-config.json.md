@@ -1,6 +1,7 @@
 In this page we'll go over all the settings in the config file that dictates how Plot Bot will create plots.
 
-**Plot Bot will reload the config if it detects changes. A service restart is NOT required for the changes to take affect. Some settings will only be used by newly started instances**
+**Plot Bot will reload the config if it detects changes. A service restart is NOT required for the changes to take affect. <br />
+Some settings will only be used by newly started instances.**
 
 # Template
 Here is a template that you can copy into the file to get you started. Plot Bot should generate one as well when starting the service if the file doesn't exist yet:
