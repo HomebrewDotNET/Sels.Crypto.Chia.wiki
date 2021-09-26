@@ -3,7 +3,7 @@ All drive clearers are structured as explained [here](https://github.com/Jenssel
 
 ## Drive Clearers
 ### Shared Arguments
-Following arguments can be used with all of the below Progress Parsers.
+Following arguments can be used with all of the below Drive Clearers.
 
 ##### AdditionalDrives
 Directories containing og plots. <br />
