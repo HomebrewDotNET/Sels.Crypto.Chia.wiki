@@ -20,12 +20,13 @@ Here is a template that you can copy into the file to get you started. Plot Bot 
     ],
     "DriveClearers": [
       {
-        "Name": "OgDate",
-        "Arguments": {
-          "Threshold": "07/07/2021"
-        }
-      }
-    ]
+	"Name": "ZeroByte",
+	"Arguments": {}
+      },
+      {
+	"Name": "OgByte",
+	"Arguments": {}
+     }]
   },
   "Plotters": [
     {
