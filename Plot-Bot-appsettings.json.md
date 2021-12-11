@@ -77,7 +77,7 @@ The value is milliseconds.
 ```
 
 #### Service.PlottingInterval
-The cron schedule that tells when to start new plots. Check [Cron Guru](https://crontab.guru/#*_*_*_*_*) for help on setting up the cron schedule. <br/>
+The cron schedule that tells when to start new plots. Check [Crontab Guru](https://crontab.guru/#*_*_*_*_*) for help on setting up the cron schedule. <br/>
 
 ##### Example
 ```json
