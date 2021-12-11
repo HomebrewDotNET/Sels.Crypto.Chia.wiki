@@ -12,8 +12,13 @@ Here is a template that you can copy into the file to get you started:
     "Service.TestMode": true,
     "Service.ConfigFile": "PlotBot.json",
     "Service.Interval": 60000,
+    "Service.PlottingInterval": "* * * * *",
+    "Service.ReduceIdleMessages": true,
+    "Service.RetryAfterFailed": true,
     "Service.PlotBot.CleanupCache": false,
-    "Service.PlotBot.CleanupFailedCopy":  true
+    "Service.PlotBot.CleanupFailedCopy":  true,
+    "Service.PlotBot.DriveClearers.IdleTime": 60,
+    "Service.PlotBot.ValidatePlotCommand": true
   },
   "LogSettings": {
     "MinLevel": "Information",
@@ -63,14 +68,50 @@ When using the relative paths it will use the execute directory as root, so only
 ```
 
 #### Service.Interval
-This is how often the service will execute. (Handling finished plotting instances, starting new instances, ...) <br/>
+This is how often the service will check for finished plots. <br/>
 The value is milliseconds.
 
-**Be careful when modifying this value. Setting it too low and you will waste cpu resources for nothing (And spam your logs), setting it too large and it will cause Plot Bot not to start new instances when a instance just finished plotting. The default value of 60000 should be ok is most cases.**
 ##### Example
 ```json
 "Service.Interval": 60000
 ```
+
+#### Service.PlottingInterval
+The cron schedule that tells when to start new plots. Check [Cron Guru](https://crontab.guru/#*_*_*_*_*) for help on setting up the cron schedule. <br/>
+
+**Be careful when modifying this value. Setting it too low and you will waste cpu resources for nothing, setting it too large and it will cause Plot Bot not to start new instances when a instance just finished plotting. The default value of 60000 should be ok is most cases.** <br/>
+
+##### Example
+```json
+"Service.PlottingInterval": "* * * * *"
+```
+
+#### Service.ReduceIdleMessages
+Can be used to reduce the idle messages which are logged to the info file. <br/>
+
+##### Example
+```json
+"Service.ReduceIdleMessages": true
+```
+| Value| Description |
+| --- | --- |
+| true | Will create an idle message when it checked for running plotting instances but nothing was running. Useful as heartbeat to see if service is running |
+| false | Only one idle message will be created |
+
+#### Service.RetryAfterFailed
+If plotbot is allowed to start new plotting instances if it previously failed to do so. <br/>
+
+
+**Best to leave this to true when using network shares as sometimes they throw recoverable errors** <br/>
+##### Example
+```json
+"Service.RetryAfterFailed": true
+```
+| Value| Description |
+| --- | --- |
+| true | Plot Bot will start new instances even if it failed previously |
+| false | Plot Bot will log an error when it failed to start an instance and won't start any new ones |
+
 #### Service.PlotBot.CleanupCache
 This allows Plot Bot to clear the cache directories that are configured for Plotters when starting up. This is useful for when service crashes for some reason and wasn't able to clear it's caches.
 
@@ -98,6 +139,29 @@ It will use the Progress settings from each Plotter to determine the extension t
 | true | Plots that failed to copy will be deleted during startup |
 | false | No failed plots will be deleted |
 
+#### Service.PlotBot.DriveClearers.IdleTime
+This is how long drive clearers will wait after they couldn't clear any disk space before trying again. <br/>
+The value is minutes. <br/>
+
+**Best to keep this value high to avoid checking the drives too often** <br/>
+##### Example
+```json
+"Service.PlotBot.DriveClearers.IdleTime": 60
+```
+
+#### Service.PlotBot.ValidatePlotCommand
+If Plot Bot should validate the plotting command before starting a new instance. <br/>
+It will check for any unresolved parameters. <br/>
+
+**Best kept enabled as it returns a clear error message when you make a typo, otherwise you might get vague bash errors**
+##### Example
+```json
+"Service.PlotBot.ValidatePlotCommand": true
+```
+| Value| Description |
+| --- | --- |
+| true | Throw an error when the plot command contains a parameter that wasn't resolved properly |
+| false | Don't perform any checks |
 
 ### LogSettings
 This contains settings that enable Plot Bot to log messages to files and optionally via mail. <br/>
