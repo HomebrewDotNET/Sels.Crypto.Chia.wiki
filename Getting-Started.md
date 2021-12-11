@@ -16,7 +16,7 @@ wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/v1.0.0-p
 # Create directory for the executable and appsetting config file
 mkdir -p /opt/plot_bot
 # Unpack archive to the new directory. Change the name of the archive here if it doesn't match with the one on the release page
-tar -vzxf PlotBot.tar.gz.tar.gz -C /opt/plot_bot --strip-components=1
+tar -vzxf PlotBot.tar.gz -C /opt/plot_bot --strip-components=1
 # Change directory and make the file executable
 cd /opt/plot_bot && chmod +x plotbot
 ```
