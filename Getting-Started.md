@@ -12,11 +12,11 @@ People who know what they are doing can install it to another directory. As a be
 # Change current directory to temp folder for downloading the binaries
 cd /tmp
 # Download the archive from the release page. Change the link to download the right release archive.
-wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/v1.0.0-pe/PlotBot.tar.gz
+wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/v1.0.0-pre/PlotBot.tar.gz
 # Create directory for the executable and appsetting config file
 mkdir -p /opt/plot_bot
 # Unpack archive to the new directory. Change the name of the archive here if it doesn't match with the one on the release page
-tar -vzxf PlotBot.tar.gz -C /opt/plot_bot --strip-components=1
+tar -vzxf PlotBot.tar.gz -C /opt/plot_bot .
 # Change directory and make the file executable
 cd /opt/plot_bot && chmod +x plotbot
 ```
@@ -77,6 +77,27 @@ If everything is working fine you should see log files created and receive some 
 It should also have created a template file using **Service.ConfigFile**. <br/>
 This is the file where we can start defining how Plot Bot will be able to create plots and what drives it should fill up. <br/>
 It is normal for the service not to initialize the first time it is started.
+
+## Updating
+You can run the following commands to update Plot Bot. <br/>
+Be sure to update the url to fetch the right version. <br/>
+
+```bash
+# Change current directory to temp folder for downloading the binaries
+cd /tmp
+# Download the archive from the release page. Change the link to download the right release archive.
+wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/v1.0.0-pre/PlotBot.tar.gz
+# Stop plot bot
+service plotbot stop
+# Unpack the new binaries. Change the name of the archive here if it doesn't match with the one on the release page
+tar -vzxf PlotBot.tar.gz 
+# Overwrite old version
+rm -fv /opt/plot_bot/plotbot && mv plotbot /opt/plot_bot
+# Change directory and make the file executable
+cd /opt/plot_bot && chmod +x plotbot
+# Start plot bot
+service plotbot start
+```
 
 ## Optional installs
 Here are some examples for installing certain components if you wish to make use of some of the premade components. <br />
