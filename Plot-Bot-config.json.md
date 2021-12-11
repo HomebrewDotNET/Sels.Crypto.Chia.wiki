@@ -260,7 +260,8 @@ How many buckets to use when plotting.
 This will be the command that a plotting instance will execute to create plots. <br />
 If not defined or set to null the [DefaultPlotCommand](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Plot-Bot-config.json#defaultplotcommand) will be used. <br/>
 
-In theory you can put down whatever you want here. Most people will put down the chia plot command or the one for the madmax plotter. More advanced users might use custom bash scripts instead. The possiblities are endless :P 
+In theory you can put down whatever you want here. Most people will put down the chia plot command or the one for the madmax plotter. <br/>
+More advanced users might use custom bash scripts instead. The possiblities are endless :P 
 
 The command can make use of parameters that Plot Bot will replace with right value before starting to plot. Here's a list of all current parameters:
 | Parameter| Description |
@@ -281,8 +282,8 @@ The command can make use of parameters that Plot Bot will replace with right val
 | ${{ChiaCommand}} | Premade command that uses the chia plotter. Follow the instructions [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Getting-Started#chia-plotter) on how to install Chia, otherwise the premade command won't work. |
 | ${{MadMaxCommand}} | Premade command that uses the Madmax plotter. Follow the instructions [here](https://github.com/Jenssels1998/Sels.Crypto.Chia/wiki/Getting-Started#madmax-plotter) on how to install the Madmax plotter, otherwise the premade command won't work. |
 
-**Make sure each time the plot command is called it only creates 1 plot. If you don't Plot Bot won't be able to properly determine the final disk space used and you will run into disk space issues**
-**If you run Plot Bot in Test Mode it will log the command that it would have used to create plots. Use this to validate if the above parameters are replaced correctly**
+**Make sure each time the plot command is called it only creates 1 plot. If you don't Plot Bot won't be able to properly determine the final disk space used and you will run into disk space issues.** <br/>
+**If you run Plot Bot in Test Mode it will log the command that it would have used to create plots. Use this to validate if the above parameters are replaced correctly.**
 
 ##### Examples
 ```json
