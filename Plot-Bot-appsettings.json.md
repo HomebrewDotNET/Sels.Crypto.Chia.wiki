@@ -79,8 +79,6 @@ The value is milliseconds.
 #### Service.PlottingInterval
 The cron schedule that tells when to start new plots. Check [Cron Guru](https://crontab.guru/#*_*_*_*_*) for help on setting up the cron schedule. <br/>
 
-**Be careful when modifying this value. Setting it too low and you will waste cpu resources for nothing, setting it too large and it will cause Plot Bot not to start new instances when a instance just finished plotting. The default value of 60000 should be ok is most cases.** <br/>
-
 ##### Example
 ```json
 "Service.PlottingInterval": "* * * * *"
