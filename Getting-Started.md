@@ -12,13 +12,13 @@ People who know what they are doing can install it to another directory. As a be
 # Change current directory to temp folder for downloading the binaries
 cd /tmp
 # Download the archive from the release page. Change the link to download the right release archive.
-wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/PlotBot-v0.2.0-pre/PlotBot_64Bit.tar.gz
+wget https://github.com/Jenssels1998/Sels.Crypto.Chia/releases/download/v1.0.0-pe/PlotBot.tar.gz
 # Create directory for the executable and appsetting config file
 mkdir -p /opt/plot_bot
 # Unpack archive to the new directory. Change the name of the archive here if it doesn't match with the one on the release page
-tar -vzxf PlotBot_64Bit.tar.gz -C /opt/plot_bot --strip-components=1
+tar -vzxf PlotBot.tar.gz.tar.gz -C /opt/plot_bot --strip-components=1
 # Change directory and make the file executable
-cd /opt/plot_bot && chmod +x Sels.Crypto.Chia.PlotBot
+cd /opt/plot_bot && chmod +x plotbot
 ```
 
 ## Service
@@ -41,13 +41,10 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=notify
+Group=1500
 Restart=always
 RestartSec=60
-# This is the path to the executable followed by the directory where the appsettings file is located
-ExecStart=/opt/plot_bot/Sels.Crypto.Chia.PlotBot /opt/plot_bot
-
-# This is needed for .NET to properly run
-Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/tmp
+ExecStart=/opt/plot_bot/plotbot
 
 [Install]
 WantedBy=default.target
